@@ -1,0 +1,11 @@
+venv/
+.venv/
+.env
+data/
+jobs.duckdb
+__pycache__/
+*.pyc
+.dbt/
+job_transforms/target/
+job_transforms/logs/
+job_transforms/dbt_packages/

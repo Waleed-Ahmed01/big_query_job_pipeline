@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: int_skills
+    description: "Atomic job-skill match table. One row per job-skill 
+                  combination where the job description mentions the 
+                  skill keyword. Built by CROSS JOINing all job 
+                  postings against a curated skill dictionary.
+                  This is the shared foundation for all skill marts —
+                  mart_weekly_trends, mart_salary, and mart_company 
+                  all read from this model."
+    columns:
+      - name: job_id
+        description: "Adzuna unique job identifier"
+        tests:
+          - not_null
+
+      - name: skill
+        description: "Skill keyword matched in job description"
+        tests:
+          - not_null
+
+      - name: company_name
+        description: "Hiring company name"
+
+      - name: posting_week
+        description: "Monday of the week the job was posted"
+        tests:
+          - not_null
+
+      - name: salary_min
+        description: "Minimum salary where provided — NULL if not listed"
+
+      - name: salary_max
+        description: "Maximum salary where provided — NULL if not listed"

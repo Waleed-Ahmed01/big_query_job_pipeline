@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: mart_salary
+    description: "Weekly salary statistics per skill. Only includes 
+                  job postings that provided both salary_min and 
+                  salary_max. Use jobs_with_salary to assess 
+                  reliability — averages based on fewer than 5 
+                  jobs should be treated with caution."
+    columns:
+      - name: skill
+        description: "Skill keyword"
+        tests:
+          - not_null
+
+      - name: week_start
+        description: "Monday of the posting week"
+        tests:
+          - not_null
+
+      - name: avg_salary_mid
+        description: "Average midpoint salary for jobs mentioning 
+                      this skill. Midpoint = (salary_min + salary_max) / 2"
+
+      - name: median_salary
+        description: "Median midpoint salary — more robust than 
+                      average when outliers exist"
+
+      - name: jobs_with_salary
+        description: "Number of jobs contributing to salary figures.
+                      Low values mean salary data is unreliable."

@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_jobs
+    description: "Cleaned and deduplicated job postings from Adzuna API. 
+                  One row per unique job posting. Descriptions lowercased 
+                  for consistent skill matching downstream."
+    columns:
+      - name: job_id
+        description: "Unique identifier for each job posting from Adzuna"
+        tests:
+          - unique
+          - not_null
+
+      - name: job_title
+        description: "Raw job title as posted by the employer"
+        tests:
+          - not_null
+
+      - name: company_name
+        description: "Display name of the hiring company"
+
+      - name: location_name
+        description: "Display name of the job location"
+
+      - name: salary_min
+        description: "Minimum salary in USD where provided"
+
+      - name: salary_max
+        description: "Maximum salary in USD where provided"
+
+      - name: posted_at
+        description: "Timestamp when the job was posted"
+        tests:
+          - not_null
+
+      - name: description_clean
+        description: "Lowercased job description for skill keyword matching"
+        tests:
+          - not_null
+
+      - name: job_url
+        description: "Direct URL to the job posting"

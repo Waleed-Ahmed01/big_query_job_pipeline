@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: mart_weekly_trends
+    description: "Weekly aggregated skill demand and salary trends for 
+                  the data engineering job market. One row per skill. 
+                  Salary figures are calculated specifically for jobs 
+                  mentioning each skill — not a global average."
+    columns:
+      - name: skill
+        description: "Skill keyword"
+        tests:
+          - not_null
+
+      - name: mention_count
+        description: "Job postings mentioning this skill this week"
+        tests:
+          - not_null
+
+      - name: total_postings
+        description: "Total job postings fetched this week across all skills"
+        tests:
+          - not_null
+
+      - name: postings_with_salary
+        description: "How many postings included salary data"
+
+      - name: avg_salary_min
+        description: "Average minimum salary for jobs mentioning this skill"
+
+      - name: avg_salary_max
+        description: "Average maximum salary for jobs mentioning this skill"
+
+      - name: avg_salary_mid
+        description: "Midpoint between avg min and max — single salary figure per skill"
+
+      - name: skill_demand_pct
+        description: "Percentage of all weekly postings mentioning this skill"
+        tests:
+          - not_null
+
+      - name: top_companies
+        description: "Up to 3 companies actively hiring for this skill this week"

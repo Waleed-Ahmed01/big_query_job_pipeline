@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: mart_company
+    description: "Weekly hiring activity by company. Shows which 
+                  companies are most actively hiring data engineers,
+                  what skills they require, and what they pay.
+                  One row per company per week."
+    columns:
+      - name: company_name
+        description: "Hiring company name"
+        tests:
+          - not_null
+
+      - name: week_start
+        description: "Monday of the posting week"
+        tests:
+          - not_null
+
+      - name: company_rank
+        description: "Company ranked by total postings within each week.
+                      Rank 1 = most active hiring company that week."
+        tests:
+          - not_null
+
+      - name: skills_required
+        description: "List of distinct skills mentioned across all 
+                      this company's postings this week"
+
+      - name: skills_count
+        description: "Number of distinct skills this company requires.
+                      Higher = more generalist role. Lower = specialist."
