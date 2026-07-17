@@ -3,14 +3,21 @@ version: 2
 sources:
   - name: raw
     schema: main
-    description: "Raw data loaded directly from the Adzuna Jobs API 
-                  via fetch_jobs.py and load_to_db.py"
+    description: "Raw job postings from Adzuna API.
+                  Updated weekly by fetch_jobs.py
+                  and load_to_db.py"
+
+    freshness:
+      warn_after:  {count: 8,  period: day}
+      error_after: {count: 15, period: day}
+
+    loaded_at_field: fetched_at
+
     tables:
       - name: raw_jobs
-        description: "One row per job posting fetched from Adzuna. 
-                      Contains nested JSON fields, mixed data types, 
-                      and potential duplicates. Treated as immutable 
-                      bronze layer — never modified after load."
+        description: "Raw flattened job postings from Adzuna.
+                      One row per unique job posting id.
+                      Bronze layer — never modified after load."
         columns:
           - name: id
             description: "Adzuna unique job identifier"

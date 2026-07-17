@@ -28,7 +28,7 @@ def fetch_jobs(role, country, pages):
             f"&sort_by=date"
         )
         try:
-            response = requests.get(url, timeout=60)
+            response = requests.get(url, timeout=120)
             response.raise_for_status()
             results  = response.json().get("results", [])
 
@@ -40,7 +40,7 @@ def fetch_jobs(role, country, pages):
             jobs    += results
             print(f"  {role} ({country}) "
                   f"page {page}: {len(results)} jobs")
-            time.sleep(0.5)
+            time.sleep(1.5)
 
         except requests.exceptions.RequestException as e:
             print(f"  Error on page {page}: {e}")

@@ -67,3 +67,5 @@ JOIN weekly_salary_totals wst
     ON ss.week_start = wst.posting_week
 
 ORDER BY ss.week_start DESC, ss.avg_salary_mid DESC
+
+

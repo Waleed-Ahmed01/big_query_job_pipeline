@@ -20,7 +20,7 @@ con.execute("""
         description     VARCHAR,
         redirect_url    VARCHAR,
         created         VARCHAR,
-        fetched_at      VARCHAR
+        fetched_at      TIMESTAMP
     )
 """)
 
@@ -65,7 +65,7 @@ con.execute(f"""
         description,
         redirect_url,
         created,
-        '{datetime.utcnow().isoformat()}'  AS fetched_at
+        strptime('{datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')}', '%Y-%m-%d %H:%M:%S')  AS fetched_at
     FROM read_json_auto('{latest_file}')
 """)
 

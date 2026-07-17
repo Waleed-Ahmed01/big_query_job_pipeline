@@ -12,8 +12,8 @@ company_weekly AS (
         posting_week                        AS week_start,
         COUNT(DISTINCT job_id)              AS total_postings,
         COUNT(DISTINCT skill)               AS skills_count,
-        LIST(DISTINCT skill
-             ORDER BY skill)                AS skills_required,
+        ARRAY_TO_STRING(LIST(DISTINCT skill),', ') AS skills_required,
+
         ROUND(AVG(salary_min), 0)           AS avg_salary_min,
         ROUND(AVG(salary_max), 0)           AS avg_salary_max,
         ROUND(
@@ -46,6 +46,5 @@ SELECT
     avg_salary_min,
     avg_salary_max,
     avg_salary_mid
-
 FROM ranked
 ORDER BY week_start DESC, company_rank ASC

@@ -143,6 +143,7 @@ def print_summary(con):
                 company_rank,
                 total_postings,
                 skills_count,
+                skills_required,
                 avg_salary_mid
             FROM mart_company
             WHERE company_rank <= 5
@@ -201,6 +202,10 @@ run_command([PYTHON, "load_to_db2.py"])
 print(f"\n[3/5] Running dbt transformations...")
 run_command(
     ["dbt", "run", "--full-refresh"],
+    cwd="job_transforms"
+)
+run_command(
+    ["dbt", "source", "freshness"],
     cwd="job_transforms"
 )
 
