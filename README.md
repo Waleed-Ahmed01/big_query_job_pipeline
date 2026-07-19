@@ -194,7 +194,7 @@ than individual skill counts. They show which
 skills are expected together, which combinations 
 signal senior roles, and where to invest learning 
 time to match real hiring patterns.
-<img width="811" height="645" alt="image" src="https://github.com/user-attachments/assets/21df64be-02bb-4742-81d2-3a33b56afae8" />
+<img width="811" height="645" alt="image" src="https://github.com/user-attachments/assets/31f3f6a3-9bc7-443d-9781-aea7979d048d" />
 
 ## Key findings (3rd week of July 2026)
 
