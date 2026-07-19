@@ -5,7 +5,7 @@ and salary trends across data engineering job postings —
 rebuilt from scratch to demonstrate real data engineering 
 practices rather than tutorial patterns.
 ## Architecture
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/aaa4e600-3f0c-4276-aa71-7a1073f47daf" />
+<img width="2720" height="1840" alt="project_structure_diagram (1)" src="https://github.com/user-attachments/assets/3d31cb74-0816-40b2-8219-c15f46b26d5d" />
 
 ## Why I built this
 
@@ -24,7 +24,7 @@ pay the most, which companies are hiring most actively —
 are genuinely useful to the audience I want to reach.
 
 ## Tech stack
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/d99fc05c-ecd6-40a7-98cd-a3460d26b386" />
+<img width="1097" height="333" alt="image" src="https://github.com/user-attachments/assets/c3668393-ecad-4855-bee3-d7c084494a52" />
 
 ### | Layer | Tool | Why this tool |
 
@@ -157,7 +157,7 @@ services" to their canonical names. One row per
 job-skill match. This is the shared foundation that 
 all three marts read from.
 
-### Gold — three marts
+### Gold — four marts
 
 **mart_weekly_trends**
 One row per skill per posting week. mention_count is 
@@ -188,14 +188,30 @@ week. skills_count shows breadth — a company with
 skills_count of 8 wants a generalist, a company with 
 skills_count of 2 wants a specialist.
 
+**mart_skill_matrix**
+These co-occurrence patterns are more actionable 
+than individual skill counts. They show which 
+skills are expected together, which combinations 
+signal senior roles, and where to invest learning 
+time to match real hiring patterns.
+
+
 ## Key findings (3rd week of July 2026)
 
 <img width="1279" height="491" alt="image" src="https://github.com/user-attachments/assets/47350611-b32c-435f-83a9-7d041aecd512" />
 
 **Skill demand**
-SQL and Python skill is mentioned by a majority of companies. Cloud platforms 
-(AWS, Azure) are the next tier. Specialist tools like pyspark and kafka appear in fewer postings 
-but signal more senior roles.
+Cloud and foundational skills dominate the top of 
+the demand table — AWS, SQL, and Python collectively 
+appear in the vast majority of postings. What is 
+worth noting is the difference between mention count 
+and company count. SQL appears across 155 distinct 
+companies while AWS appears across 99, despite AWS 
+having a higher raw mention count. This suggests SQL 
+is genuinely universal across the market while AWS 
+demand is more concentrated among specific employers. 
+Company count is the more honest signal of how broadly 
+a skill is valued.
 
 **Salary by skill**
 AWS-related roles show the highest median salary — 
@@ -205,11 +221,34 @@ Python's median salary is lower despite being the most
 mentioned skill because Python appears across the full 
 seniority spectrum from junior analyst to senior 
 engineer.
+
 <img width="1547" height="396" alt="image" src="https://github.com/user-attachments/assets/45e28b9e-65ae-491b-9659-7e299a22aada" />
 
-
 **Company hiring activity**
+Amazon leads by a significant margin with 82 postings 
+in this snapshot — reflecting both its scale and 
+its heavy investment in data infrastructure. 
+SynergisticIT and Jobot are staffing-oriented 
+companies aggregating demand from multiple clients, 
+which explains their high posting counts.
+
+The skills_required column reveals hiring philosophy. 
+Adecco lists 8 distinct skills across its postings, 
+indicating broad generalist demand. Companies with 
+skills_count of 1 or 2 — like Stryker and Bright 
+Vision Technologies — are hiring for specific 
+capability, not breadth.
+
 <img width="1530" height="489" alt="image" src="https://github.com/user-attachments/assets/407e5378-3eb9-4bc5-890f-d9b033f764d0" />
+
+**Skill co-occurrence**
+Python and SQL appear together in 111 postings — 
+15.4% of the full dataset. This is the strongest 
+co-occurrence pair and confirms what practitioners 
+already know: these two skills are effectively a 
+baseline requirement, not differentiators.
+
+<img width="756" height="578" alt="image" src="https://github.com/user-attachments/assets/8fa4c6c1-e69e-4a95-a54a-bde253e9cb63" />
 
 
 ## Pipeline operations
