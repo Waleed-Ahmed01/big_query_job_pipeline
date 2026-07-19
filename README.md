@@ -248,7 +248,7 @@ co-occurrence pair and confirms what practitioners
 already know: these two skills are effectively a 
 baseline requirement, not differentiators.
 
-<img width="756" height="578" alt="image" src="https://github.com/user-attachments/assets/8fa4c6c1-e69e-4a95-a54a-bde253e9cb63" />
+<img width="500" height="578" alt="image" src="https://github.com/user-attachments/assets/8fa4c6c1-e69e-4a95-a54a-bde253e9cb63" />
 
 
 ## Pipeline operations
@@ -266,8 +266,8 @@ dbt source freshness runs automatically after each
 pipeline execution and verifies raw_jobs was updated 
 within the expected window.
 
-<img width="1290" height="786" alt="image" src="https://github.com/user-attachments/assets/625c1327-0417-4ce5-b79e-04e50b2f6d4b" />
-<img width="1290" height="305" alt="image" src="https://github.com/user-attachments/assets/9c2fb740-a89b-471a-a9da-9d1111c7c6b3" />
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/625c1327-0417-4ce5-b79e-04e50b2f6d4b" />
+<img width="1000" height="305" alt="image" src="https://github.com/user-attachments/assets/9c2fb740-a89b-471a-a9da-9d1111c7c6b3" />
 
 ## Running locally
 
