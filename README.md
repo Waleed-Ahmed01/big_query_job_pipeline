@@ -4,11 +4,8 @@ A production-grade ELT pipeline that tracks skill demand
 and salary trends across data engineering job postings — 
 rebuilt from scratch to demonstrate real data engineering 
 practices rather than tutorial patterns.
-
-<img width="1788" height="574" alt="image" src="https://github.com/user-attachments/assets/46b33b36-4d8e-4426-9916-9fbc3394ffa7" />
-
-
----
+## Architecture
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/aaa4e600-3f0c-4276-aa71-7a1073f47daf" />
 
 ## Why I built this
 
@@ -26,62 +23,19 @@ pipeline produces — which skills are rising, which roles
 pay the most, which companies are hiring most actively — 
 are genuinely useful to the audience I want to reach.
 
----
-
-## Architecture
-Adzuna Jobs API
-│
-▼
-fetch_jobs.py          Extract
-│                Fetches job postings across roles
-│                and countries. Flattens nested JSON
-│                before saving to disk.
-▼
-data/raw_*.json        Raw JSON files — one per run
-│
-▼
-load_to_db.py          Load
-│                Reads the latest raw file.
-│                Deduplicates by job id.
-│                Inserts only new records.
-│                Logs every run to pipeline_runs.
-▼
-DuckDB — raw_jobs      Bronze layer
-│                Immutable. Never modified after load.
-│                Source of truth for all transforms.
-▼
-dbt — stg_jobs         Silver layer
-│                Cleaned, typed, deduplicated.
-│                Descriptions lowercased for matching.
-│                One row per unique job posting.
-▼
-dbt — int_skills       Intermediate layer
-│                CROSS JOIN jobs × skill keywords.
-│                Word boundary regex matching.
-│                Alias normalisation (apache spark → spark).
-│                One row per job-skill match.
-├──────────────────────────┬──────────────────┐
-▼                          ▼                  ▼
-mart_weekly_trends       mart_salary          mart_company
-Gold layer               Gold layer           Gold layer
-Skill demand by week.    Salary by skill.     Hiring activity
-mention_count,           avg, median,         by company.
-company_count,           min, max per         Skill breadth,
-skill_demand_pct.        skill per week.      company rank.
-
----
-
 ## Tech stack
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/d99fc05c-ecd6-40a7-98cd-a3460d26b386" />
 
 ### | Layer | Tool | Why this tool |
 
-| Ingestion | Python + requests | No framework overhead. Clean separation between fetch and load. |
-| Storage | DuckDB | Zero infrastructure. Columnar storage. Native JSON ingestion. Same architecture as Snowflake and BigQuery — migration requires only a config change. |
-| Transformation | dbt | Industry standard. Automatic dependency ordering, built-in testing, auto-generated documentation, version controlled SQL. Replaced what would have been 300 lines of fragile pandas scripts. |
-| Orchestration | run_pipeline.py | Single command runs the full pipeline — fetch, load, transform, test, freshness check, history append. |
-| Quality | dbt tests | not_null and unique constraints on every critical column. Pipeline fails loudly rather than producing silent bad data. |
-| Monitoring | dbt source freshness | Automatically warns if raw_jobs has not been updated in 8 days. Errors at 15 days. Catches failed pipeline runs before they produce stale insights. |
-
+| Layer | Tool | Why this tool |
+|-------|------|---------------|
+| **Ingestion** | Python + `requests` | Lightweight and flexible. Keeps extraction and loading logic cleanly separated without unnecessary framework overhead. |
+| **Storage** | DuckDB | Zero infrastructure, columnar storage, excellent analytical performance, and native JSON support. Similar architecture to Snowflake and BigQuery, making future migration straightforward. |
+| **Transformation** | dbt | Industry standard for analytics engineering. Handles dependency ordering, testing, documentation, and version-controlled SQL. Replaces hundreds of lines of fragile transformation code. |
+| **Orchestration** | `run_pipeline.py` | Executes the complete pipeline with a single command: fetch → load → transform → test → source freshness checks. |
+| **Data Quality** | dbt Tests | Enforces `not_null` and `unique` constraints on critical columns so the pipeline fails fast instead of silently producing incorrect data. |
+| **Monitoring** | dbt Source Freshness | Monitors raw data freshness. Warns if `raw_jobs` has not been updated for 8 days and fails after 15 days, helping detect ingestion issues before stale data reaches downstream models. |
 ---
 
 ## Why ELT and not ETL
@@ -142,6 +96,7 @@ Every model and every column has a description. dbt
 generates a browsable documentation site from these 
 automatically — including a lineage graph showing the 
 full data journey from API source to mart.
+<img width="1825" height="621" alt="dbt-dag" src="https://github.com/user-attachments/assets/54bc7144-d67b-43d7-90fd-ed0257c69c9d" />
 
 <img width="1868" height="832" alt="image" src="https://github.com/user-attachments/assets/a49f2cb6-47c4-4b85-a02e-c7813533715a" />
 
@@ -302,28 +257,31 @@ in sequence. If any step fails the pipeline stops
 and tells you exactly where.
 
 ## Project structure
+```text
 job-market-pipeline/
 │
-├── fetch_jobs.py              Extract — Adzuna API ingestion
-│                              Flattens nested JSON at source
+├── fetch_jobs.py              # Extract — Adzuna API ingestion
+│                               Flattens nested JSON at source
 │
-├── load_to_db.py              Load — incremental insert to DuckDB
-│                              Deduplicates by job id
-│                              Logs every run to pipeline_runs
+├── load_to_db.py              # Load — Incremental insert into DuckDB
+│                               Deduplicates by job ID
+│                               Logs every run to pipeline_runs
 │
-├── run_pipeline.py            Orchestration — runs all steps
-│                              in sequence with error handling
+├── run_pipeline.py            # Orchestration — Executes pipeline
+│                               Runs all steps sequentially with error handling
 │
-├── job_transforms/            dbt project
+├── job_transforms/            # dbt project
 │   ├── dbt_project.yml
 │   ├── models/
 │   │   ├── staging/
-│   │   │   ├── sources.yml    Source registration + freshness
-│   │   │   ├── stg_jobs.sql   Silver layer
-│   │   │   └── stg_jobs.yml   Tests + descriptions
+│   │   │   ├── sources.yml        # Source registration & freshness tests
+│   │   │   ├── stg_jobs.sql       # Silver layer transformations
+│   │   │   └── stg_jobs.yml       # Tests & documentation
+│   │   │
 │   │   ├── intermediate/
-│   │   │   ├── int_skills.sql Skill extraction + normalisation
-│   │   │   └── int_skills.yml Tests + descriptions
+│   │   │   ├── int_skills.sql     # Skill extraction & normalization
+│   │   │   └── int_skills.yml     # Tests & documentation
+│   │   │
 │   │   └── marts/
 │   │       ├── mart_weekly_trends.sql
 │   │       ├── mart_weekly_trends.yml
@@ -333,11 +291,13 @@ job-market-pipeline/
 │   │       ├── mart_company.yml
 │   │       ├── mart_skill_matrix.sql
 │   │       └── mart_skill_matrix.yml
-│   └── profiles.yml           Connection config (not in repo)
+│   │
+│   └── profiles.yml           # Local dbt connection config (excluded from Git)
 │
-├── .env.example               Credential template
-├── .gitignore                 Excludes secrets and data files
-└── requirements.txt           Python dependencies
+├── .env.example               # Environment variable template
+├── .gitignore                 # Excludes secrets, virtual env, and database files
+└── requirements.txt           # Python dependencies
+```
 
 ## What comes next
 
