@@ -1,9 +1,9 @@
 # Job Market Intelligence Pipeline
-
-A production-grade ELT pipeline that tracks skill demand 
-and salary trends across data engineering job postings — 
-rebuilt from scratch to demonstrate real data engineering 
-practices rather than tutorial patterns.
+An end-to-end ELT data engineering pipeline that tracks 
+skill demand, salary ranges, company hiring patterns, 
+and skill co-occurrence across data domain job postings. 
+Built to reflect how production pipelines are actually 
+structured — not how tutorials present them.
 ## Architecture
 <img width="2720" height="1840" alt="project_structure_diagram (1)" src="https://github.com/user-attachments/assets/3d31cb74-0816-40b2-8219-c15f46b26d5d" />
 
@@ -194,7 +194,7 @@ than individual skill counts. They show which
 skills are expected together, which combinations 
 signal senior roles, and where to invest learning 
 time to match real hiring patterns.
-
+<img width="811" height="645" alt="image" src="https://github.com/user-attachments/assets/21df64be-02bb-4742-81d2-3a33b56afae8" />
 
 ## Key findings (3rd week of July 2026)
 
