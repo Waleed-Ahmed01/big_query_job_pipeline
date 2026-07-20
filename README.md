@@ -253,7 +253,7 @@ baseline requirement, not differentiators.
 
 Every pipeline run is logged to pipeline_runs:
 
-<img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/aef6ea99-9955-4525-b899-a148282ec2cb" />
+<img width="700" height="200" alt="image" src="https://github.com/user-attachments/assets/aef6ea99-9955-4525-b899-a148282ec2cb" />
 
 
 skipped shows how many job postings were already in 
@@ -265,7 +265,7 @@ pipeline execution and verifies raw_jobs was updated
 within the expected window.
 
 <img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/625c1327-0417-4ce5-b79e-04e50b2f6d4b" />
-<img width="1000" height="305" alt="image" src="https://github.com/user-attachments/assets/9c2fb740-a89b-471a-a9da-9d1111c7c6b3" />
+<img width="1000" height="250" alt="image" src="https://github.com/user-attachments/assets/9c2fb740-a89b-471a-a9da-9d1111c7c6b3" />
 
 ## Running locally
 
