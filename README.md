@@ -194,7 +194,6 @@ than individual skill counts. They show which
 skills are expected together, which combinations 
 signal senior roles, and where to invest learning 
 time to match real hiring patterns.
-<img width="811" height="645" alt="image" src="https://github.com/user-attachments/assets/31f3f6a3-9bc7-443d-9781-aea7979d048d" />
 
 ## Key findings (3rd week of July 2026)
 
@@ -248,14 +247,13 @@ co-occurrence pair and confirms what practitioners
 already know: these two skills are effectively a 
 baseline requirement, not differentiators.
 
-<img width="500" height="578" alt="image" src="https://github.com/user-attachments/assets/8fa4c6c1-e69e-4a95-a54a-bde253e9cb63" />
-
+<img width="810" height="677" alt="image" src="https://github.com/user-attachments/assets/4791092a-8da6-499e-a2e7-904449b3d2e1" />
 
 ## Pipeline operations
 
 Every pipeline run is logged to pipeline_runs:
 
-<img width="1422" height="275" alt="image" src="https://github.com/user-attachments/assets/aef6ea99-9955-4525-b899-a148282ec2cb" />
+<img width="1000" height="275" alt="image" src="https://github.com/user-attachments/assets/aef6ea99-9955-4525-b899-a148282ec2cb" />
 
 
 skipped shows how many job postings were already in 
