@@ -247,7 +247,7 @@ co-occurrence pair and confirms what practitioners
 already know: these two skills are effectively a 
 baseline requirement, not differentiators.
 
-<img width="810" height="677" alt="image" src="https://github.com/user-attachments/assets/4791092a-8da6-499e-a2e7-904449b3d2e1" />
+<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/4791092a-8da6-499e-a2e7-904449b3d2e1" />
 
 ## Pipeline operations
 
