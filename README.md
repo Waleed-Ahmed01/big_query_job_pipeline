@@ -247,13 +247,13 @@ co-occurrence pair and confirms what practitioners
 already know: these two skills are effectively a 
 baseline requirement, not differentiators.
 
-<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/4791092a-8da6-499e-a2e7-904449b3d2e1" />
+<img width="550" height="500" alt="image" src="https://github.com/user-attachments/assets/4791092a-8da6-499e-a2e7-904449b3d2e1" />
 
 ## Pipeline operations
 
 Every pipeline run is logged to pipeline_runs:
 
-<img width="1000" height="275" alt="image" src="https://github.com/user-attachments/assets/aef6ea99-9955-4525-b899-a148282ec2cb" />
+<img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/aef6ea99-9955-4525-b899-a148282ec2cb" />
 
 
 skipped shows how many job postings were already in 
