@@ -1,0 +1,14 @@
+
+Month over month growth
+
+WITH m AS (
+  SELECT EXTRACT(YEAR FROM booking_date) AS yr,
+         EXTRACT(MONTH FROM booking_date) AS mth,
+         SUM(price) AS revenue
+  FROM bookings
+  GROUP BY EXTRACT(YEAR FROM booking_date), EXTRACT(MONTH FROM booking_date)
+)
+SELECT yr, mth, revenue,
+       ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY yr, mth))
+             / NULLIF(LAG(revenue) OVER (ORDER BY yr, mth), 0), 2) AS mom_pct
+FROM m;
