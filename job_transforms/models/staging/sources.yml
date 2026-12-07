@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: raw
-    schema: main
+    schema: raw_jobs
     description: "Raw job postings from Adzuna API.
                   Updated weekly by fetch_jobs.py
                   and load_to_db.py"
@@ -14,7 +14,7 @@ sources:
     loaded_at_field: fetched_at
 
     tables:
-      - name: raw_jobs
+      - name: raw_jobs_api_v3
         description: "Raw flattened job postings from Adzuna.
                       One row per unique job posting id.
                       Bronze layer — never modified after load."

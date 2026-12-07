@@ -8,7 +8,7 @@ con = duckdb.connect("jobs.duckdb")
 # flat schema — no nested types
 # matches exactly what fetch_jobs.py saves
 con.execute("""
-    CREATE TABLE IF NOT EXISTS raw_jobs (
+    CREATE TABLE IF NOT EXISTS raw_jobs_api (
         id              VARCHAR,
         title           VARCHAR,
         company_name    VARCHAR,

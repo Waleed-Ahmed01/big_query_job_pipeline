@@ -1,46 +1,120 @@
-
-
 WITH skill_matches AS (
-    SELECT * FROM {{ ref('int_skills') }}
+
+    SELECT *
+    FROM {{ ref('int_skills') }}
+
 ),
 
--- total jobs per week regardless of skill
--- correct denominator for demand percentage
+-- Total jobs per week (used as denominator)
 weekly_totals AS (
+
     SELECT
-        date_trunc('week', posted_at) AS posting_week,
+
+        DATE_TRUNC(
+            DATE(posted_at),
+            WEEK(MONDAY)
+        ) AS posting_week,
+
         COUNT(DISTINCT job_id) AS total_postings
+
     FROM {{ ref('stg_jobs') }}
+
     WHERE posted_at IS NOT NULL
+
     GROUP BY posting_week
+
 ),
 
--- grain: one row per skill per week
+-- One row per skill per week
 skill_weekly AS (
+
     SELECT
-        s.skill,
-        s.posting_week                    AS week_start,
-        COUNT(DISTINCT job_id)          AS mention_count,
-        COUNT(DISTINCT company_name)    AS company_count
-    FROM skill_matches s
-    GROUP BY s.skill, s.posting_week
+
+        skill,
+
+        posting_week AS week_start,
+
+        COUNT(DISTINCT job_id) AS mention_count,
+
+        COUNT(DISTINCT company_name) AS company_count
+
+    FROM skill_matches
+
+    GROUP BY skill, posting_week
+
 )
 
 SELECT
+
     sw.skill,
+
     sw.week_start,
+
     sw.mention_count,
+
     sw.company_count,
+
     wt.total_postings,
+
     ROUND(
-        sw.mention_count * 100.0 / wt.total_postings, 1
-    )                                   AS skill_demand_pct
+        sw.mention_count * 100.0 / wt.total_postings,
+        1
+    ) AS skill_demand_pct
 
 FROM skill_weekly sw
-JOIN weekly_totals wt
-    ON sw.week_start = wt.posting_week
 
-ORDER BY sw.week_start DESC, sw.mention_count DESC
+JOIN weekly_totals wt
+
+ON sw.week_start = wt.posting_week
+
+ORDER BY
+
+    sw.week_start DESC,
+
+    sw.mention_count DESC
+--
+--
+--WITH skill_matches AS (
+--    SELECT * FROM {{ ref('int_skills') }}
+--),
+--
+---- total jobs per week regardless of skill
+---- correct denominator for demand percentage
+--weekly_totals AS (
+--    SELECT
+--        date_trunc('week', posted_at) AS posting_week,
+--        COUNT(DISTINCT job_id) AS total_postings
+--    FROM {{ ref('stg_jobs') }}
+--    WHERE posted_at IS NOT NULL
+--    GROUP BY posting_week
+--),
+--
+---- grain: one row per skill per week
+--skill_weekly AS (
+--    SELECT
+--        s.skill,
+--        s.posting_week                    AS week_start,
+--        COUNT(DISTINCT job_id)          AS mention_count,
+--        COUNT(DISTINCT company_name)    AS company_count
+--    FROM skill_matches s
+--    GROUP BY s.skill, s.posting_week
+--)
+--
+--SELECT
+--    sw.skill,
+--    sw.week_start,
+--    sw.mention_count,
+--    sw.company_count,
+--    wt.total_postings,
+--    ROUND(
+--        sw.mention_count * 100.0 / wt.total_postings, 1
+--    )                                   AS skill_demand_pct
+--
+--FROM skill_weekly sw
+--JOIN weekly_totals wt
+--    ON sw.week_start = wt.posting_week
+--
+--ORDER BY sw.week_start DESC, sw.mention_count DESC
 
 
 --WITH jobs AS (
