@@ -94,4 +94,4 @@ jobs:
 
       - name: Run dbt models
         working-directory: job_transforms
-        run: dbt run --target prod
+        run: dbt run --target prod --full-refresh
