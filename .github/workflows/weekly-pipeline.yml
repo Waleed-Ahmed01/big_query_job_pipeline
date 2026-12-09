@@ -4,7 +4,7 @@ name: Weekly Job Market Pipeline
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 3 * * 1'
+    - cron: '45 12 * * *'
 
 permissions:
   contents: read
